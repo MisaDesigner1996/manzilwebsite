@@ -1,9 +1,9 @@
 import React from 'react';
-import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import { PAYMENT_CARDS } from '@/lib/data/partners';
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { PaymentLogo } from '@/components/ui/PaymentLogo';
 import { ModalTriggerButton } from '@/components/ui/ModalTriggerButton';
 
 export const AcceptPaymentsSection: React.FC = () => {
@@ -36,7 +36,7 @@ export const AcceptPaymentsSection: React.FC = () => {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              <div className="grid grid-cols-3 sm:grid-cols-5 gap-2.5 sm:gap-3">
                 {PAYMENT_CARDS.map((card) => (
                   <ModalTriggerButton
                     key={card.id}
@@ -45,15 +45,9 @@ export const AcceptPaymentsSection: React.FC = () => {
                       context: `${card.name} online rent & fee payments`,
                     }}
                     ariaLabel={`${card.name} online payments`}
-                    className="h-20 sm:h-[84px] rounded-xl bg-white border border-brand-border hover:border-brand-accent shadow-card-sm transition-all duration-300 ease-out hover:-translate-y-1 flex items-center justify-center p-2.5 sm:p-3 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+                    className="h-16 sm:h-[84px] rounded-xl bg-white border border-brand-border hover:border-brand-accent shadow-card-sm transition-all duration-300 ease-out hover:-translate-y-1 flex items-center justify-center p-2 sm:p-3 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
                   >
-                    <Image
-                      src={card.src}
-                      alt={card.name}
-                      width={110}
-                      height={52}
-                      className="max-h-12 sm:max-h-[52px] max-w-[88%] w-auto h-auto object-contain select-none"
-                    />
+                    <PaymentLogo id={card.id} />
                   </ModalTriggerButton>
                 ))}
               </div>

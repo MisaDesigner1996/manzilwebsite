@@ -1,10 +1,9 @@
 import React from 'react';
 import Link from 'next/link';
-import { FOOTER_LINK_GROUPS } from '@/lib/data/navigation';
-import type { FooterNavItem } from '@/types';
 import { Reveal } from '@/components/ui/Reveal';
 import { BrandLogo } from '@/components/ui/BrandLogo';
 import { ModalTriggerButton } from '@/components/ui/ModalTriggerButton';
+import { FooterMenuColumns } from '@/components/sections/FooterMenuColumns';
 
 const SOCIAL_LINKS = [
   {
@@ -69,29 +68,6 @@ const SOCIAL_LINKS = [
   },
 ] as const;
 
-const FooterLinkEntry: React.FC<{ item: FooterNavItem }> = ({ item }) => {
-  if (item.kind === 'link') {
-    return (
-      <Link href={item.href} className="hover:text-white transition-colors">
-        {item.label}
-      </Link>
-    );
-  }
-
-  return (
-    <ModalTriggerButton
-      action={
-        item.kind === 'contact'
-          ? { kind: 'contact' }
-          : { kind: 'info', title: item.title, body: item.body }
-      }
-      className="hover:text-white transition-colors cursor-pointer text-left"
-    >
-      {item.label}
-    </ModalTriggerButton>
-  );
-};
-
 export const FinalCtaFooter: React.FC = () => {
   return (
     <div className="relative overflow-hidden bg-linear-to-b from-white via-brand-secondary to-brand-night text-white">
@@ -148,9 +124,12 @@ export const FinalCtaFooter: React.FC = () => {
                 <Link
                   href="#top"
                   aria-label="Manzil home"
-                  className="inline-flex items-center bg-white rounded-xl px-3.5 py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  className="inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
-                  <BrandLogo className="h-9 w-auto object-contain" />
+                  <BrandLogo
+                    variant="white"
+                    className="h-14 sm:h-16 w-auto object-contain"
+                  />
                 </Link>
 
                 <p className="text-sm tracking-tight text-white/80 max-w-xs">
@@ -175,22 +154,7 @@ export const FinalCtaFooter: React.FC = () => {
                 </div>
               </div>
 
-              <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
-                {FOOTER_LINK_GROUPS.map((group) => (
-                  <div key={group.heading}>
-                    <h3 className="text-xs font-semibold text-white mb-4">
-                      {group.heading}
-                    </h3>
-                    <ul className="space-y-2.5 text-xs text-white/75">
-                      {group.items.map((item) => (
-                        <li key={item.label}>
-                          <FooterLinkEntry item={item} />
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
+              <FooterMenuColumns />
             </div>
           </Reveal>
 

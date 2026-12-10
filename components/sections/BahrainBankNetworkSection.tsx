@@ -13,7 +13,7 @@ const BankCard: React.FC<{ bank: BankPartnerItem; isClone: boolean }> = ({
   <ModalTriggerButton
     action={{ kind: 'demo', context: `${bank.name} bank network` }}
     ariaLabel={bank.name}
-    className={`w-[200px] sm:w-[236px] lg:w-[252px] h-[104px] sm:h-[114px] shrink-0 rounded-xl bg-white border border-brand-border-mid hover:border-brand-accent shadow-card-sm transition-all duration-300 ease-out hover:-translate-y-1 p-3 sm:p-4 flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary ${
+    className={`w-[126px] sm:w-[236px] lg:w-[252px] h-[64px] sm:h-[114px] shrink-0 rounded-xl bg-white border border-brand-border-mid hover:border-brand-accent shadow-card-sm transition-all duration-300 ease-out hover:-translate-y-1 p-2 sm:p-4 flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary ${
       isClone ? 'pointer-events-none' : ''
     }`}
   >
@@ -22,7 +22,7 @@ const BankCard: React.FC<{ bank: BankPartnerItem; isClone: boolean }> = ({
       alt={bank.name}
       width={200}
       height={84}
-      className="max-h-full max-w-full w-auto h-auto object-contain select-none"
+      className="max-h-[40px] sm:max-h-full max-w-full w-auto h-auto object-contain select-none"
     />
   </ModalTriggerButton>
 );
@@ -40,7 +40,7 @@ const BankMarqueeRow: React.FC<{
       <div
         key={dup}
         aria-hidden={dup === 1}
-        className="flex items-center gap-3.5 sm:gap-4 pr-3.5 sm:pr-4 shrink-0"
+        className="flex items-center gap-2.5 sm:gap-4 pr-2.5 sm:pr-4 shrink-0"
       >
         {banks.map((bank) => (
           <BankCard
@@ -72,16 +72,16 @@ export const BahrainBankNetworkSection: React.FC = () => {
 
         <Reveal delayMs={60}>
           <div
-            className="group/marquee relative mt-8 sm:mt-12 overflow-hidden space-y-4 py-1"
+            className="group/marquee relative mt-7 sm:mt-12 overflow-hidden space-y-2.5 sm:space-y-4 py-1"
             aria-label="Our Bahrain bank network"
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 z-10 bg-linear-to-r from-white to-transparent"
+              className="pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-20 z-10 bg-linear-to-r from-white to-transparent"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 z-10 bg-linear-to-l from-white to-transparent"
+              className="pointer-events-none absolute inset-y-0 right-0 w-6 sm:w-20 z-10 bg-linear-to-l from-white to-transparent"
             />
 
             <BankMarqueeRow banks={ROW_1_BANKS} direction="left" />

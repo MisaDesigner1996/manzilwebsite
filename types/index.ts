@@ -145,8 +145,20 @@ export interface OnboardingStepItem {
   description: string;
 }
 
+export type PaymentMethodId =
+  | 'visa'
+  | 'mastercard'
+  | 'benefit'
+  | 'benefitpay'
+  | 'knet'
+  | 'mada'
+  | 'jcb'
+  | 'amex'
+  | 'samsung-pay'
+  | 'apple-pay';
+
 export interface PaymentMethodItem {
-  id: string;
+  id: PaymentMethodId;
   name: string;
   src: string;
 }

@@ -98,6 +98,25 @@
   --color-odoo-gray: #8F8F8F;
   --color-oracle-red: #C74634;
 
+  /* Payment Method Brand Colors */
+  --color-pay-visa-blue: #1434CB;
+  --color-pay-visa-gold: #F7B600;
+  --color-pay-mc-red: #EB001B;
+  --color-pay-mc-orange: #F79E1B;
+  --color-pay-benefit-red: #D71F48;
+  --color-pay-bp-coral: #F25533;
+  --color-pay-bp-purple: #8F2B8C;
+  --color-pay-knet-blue: #0072BC;
+  --color-pay-knet-yellow: #FFF200;
+  --color-pay-mada-blue: #0099D8;
+  --color-pay-mada-green: #7AB800;
+  --color-pay-jcb-blue: #0B4EA2;
+  --color-pay-jcb-red: #D71920;
+  --color-pay-jcb-green: #00873F;
+  --color-pay-amex-blue: #2671B9;
+  --color-pay-amex-light: #4FA3E3;
+  --color-pay-samsung-navy: #1428A0;
+
   /* Elevation Shadows */
   --shadow-card-sm: 0 1px 2px rgba(10, 10, 10, 0.04), 0 3px 10px rgba(58, 31, 114, 0.04);
   --shadow-card-md: 0 2px 6px rgba(10, 10, 10, 0.04), 0 12px 32px rgba(30, 16, 64, 0.08);
@@ -184,5 +203,15 @@
     100% {
       transform: translateX(0);
     }
+  }
+}
+
+.dash-mobile-scale {
+  transform: scale(tan(atan2(100cqw, 1038px)));
+}
+
+@media (min-width: 1024px) {
+  .dash-mobile-scale {
+    transform: none;
   }
 }

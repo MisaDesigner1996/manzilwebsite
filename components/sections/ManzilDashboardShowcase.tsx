@@ -22,8 +22,8 @@ export const ManzilDashboardShowcase: React.FC = () => {
 
   return (
     <div className="mt-6 sm:mt-11 relative rounded-2xl sm:rounded-3xl overflow-hidden border border-brand-border-deep shadow-card-lg text-left bg-linear-to-b from-brand-surface-modal via-brand-tint-deep to-brand-primary p-2 sm:p-4 lg:p-6 max-w-full">
-      <div className="w-full overflow-x-auto rounded-xl sm:rounded-2xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <div className="min-w-[920px] lg:min-w-0 rounded-xl sm:rounded-2xl bg-dash-bg border border-dash-border-alt shadow-card-lg overflow-hidden">
+      <div className="@container w-full aspect-[1038/744] lg:aspect-auto overflow-hidden rounded-xl sm:rounded-2xl">
+        <div className="w-[1038px] lg:w-full origin-top-left dash-mobile-scale rounded-xl sm:rounded-2xl bg-dash-bg border border-dash-border-alt shadow-card-lg overflow-hidden">
           <div className="flex min-w-0">
             <DashboardSidebar activeNav={activeNav} onSelectNav={setActiveNav} />
 
