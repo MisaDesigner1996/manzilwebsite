@@ -182,10 +182,10 @@ export const SecurityPricingSocialFaq: React.FC<
       </section>
 
       {/* 10b. ACCEPT ONLINE PAYMENTS FROM YOUR TENANTS */}
-      <AcceptPaymentsSection onOpenDemo={onOpenDemo} variant="option1" />
+      <AcceptPaymentsSection onOpenDemo={onOpenDemo} />
 
       {/* 10c. OUR BAHRAIN BANK NETWORK */}
-      <BahrainBankNetworkSection onOpenDemo={onOpenDemo} variant="option1" />
+      <BahrainBankNetworkSection onOpenDemo={onOpenDemo} />
 
       {/* 11. PRICING */}
       <section

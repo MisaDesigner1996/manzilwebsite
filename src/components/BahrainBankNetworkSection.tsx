@@ -3,7 +3,6 @@ import { Reveal } from './Reveal';
 
 export interface BahrainBankNetworkSectionProps {
   onOpenDemo: (context?: string) => void;
-  variant?: 'option1' | 'option2';
 }
 
 interface BankLogoItem {
@@ -100,9 +99,8 @@ const ROW_2_BANKS: BankLogoItem[] = [
 
 export const BahrainBankNetworkSection: React.FC<
   BahrainBankNetworkSectionProps
-> = ({ onOpenDemo, variant = 'option1' }) => {
+> = ({ onOpenDemo }) => {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
-  const isOption2 = variant === 'option2';
 
   const renderBankCard = (bank: BankLogoItem, isClone: boolean) => {
     const hasFailed = failedImages[bank.id];
@@ -139,10 +137,8 @@ export const BahrainBankNetworkSection: React.FC<
 
   return (
     <section
-      id={isOption2 ? 'opt2-bahrain-banks' : 'bahrain-bank-network'}
-      className={`scroll-mt-20 bg-white border-t border-[#ECE8F4] ${
-        isOption2 ? 'font-sendr py-16 md:py-24' : 'py-10 md:py-24'
-      }`}
+      id="bahrain-bank-network"
+      className="scroll-mt-20 bg-white border-t border-[#ECE8F4] py-10 md:py-24"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
@@ -151,22 +147,12 @@ export const BahrainBankNetworkSection: React.FC<
               Banking Integrations
             </p>
             <h2
-              className={
-                isOption2
-                  ? 'text-[clamp(1.85rem,3.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em] text-[#111111]'
-                  : 'font-display text-[clamp(1.6rem,4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-[#0A0A0A]'
-              }
+              className="font-display text-[clamp(1.6rem,4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-[#0A0A0A]"
               style={{ textWrap: 'balance' }}
             >
               Our Bahrain bank network.
             </h2>
-            <p
-              className={
-                isOption2
-                  ? 'mt-3 text-[15px] leading-[1.6] text-[#5E5B6B]'
-                  : 'mt-3.5 sm:mt-4 text-[14.5px] sm:text-[17px] font-normal leading-[1.5] tracking-[-0.015em] text-[#666472]'
-              }
-            >
+            <p className="mt-3.5 sm:mt-4 text-[14.5px] sm:text-[17px] font-normal leading-[1.5] tracking-[-0.015em] text-[#666472]">
               Connect rent collections, HOA dues, and owner settlements across
               16 leading Bahraini and regional banks.
             </p>

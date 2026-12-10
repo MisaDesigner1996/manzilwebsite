@@ -4,7 +4,6 @@ import { Reveal } from './Reveal';
 
 export interface AcceptPaymentsSectionProps {
   onOpenDemo: (context?: string) => void;
-  variant?: 'option1' | 'option2';
 }
 
 interface PaymentCardItem {
@@ -68,19 +67,13 @@ const PAYMENT_CARDS: PaymentCardItem[] = [
 
 export const AcceptPaymentsSection: React.FC<AcceptPaymentsSectionProps> = ({
   onOpenDemo,
-  variant = 'option1',
 }) => {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
-  const isOption2 = variant === 'option2';
 
   return (
     <section
-      id={isOption2 ? 'opt2-accept-payments' : 'accept-payments'}
-      className={`scroll-mt-20 bg-[linear-gradient(105deg,#EAE8F2_0%,#F4F2F8_48%,#FAFAFC_100%)] ${
-        isOption2
-          ? 'font-sendr py-16 md:py-24'
-          : 'py-12 md:py-24 border-t border-[#ECE8F4]'
-      }`}
+      id="accept-payments"
+      className="scroll-mt-20 bg-[linear-gradient(105deg,#EAE8F2_0%,#F4F2F8_48%,#FAFAFC_100%)] py-12 md:py-24 border-t border-[#ECE8F4]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
@@ -88,23 +81,13 @@ export const AcceptPaymentsSection: React.FC<AcceptPaymentsSectionProps> = ({
             {/* Left Column: Heading, Supporting Copy & Learn More Button */}
             <div className="lg:col-span-5 space-y-4 sm:space-y-5">
               <h2
-                className={
-                  isOption2
-                    ? 'text-[clamp(1.85rem,3.4vw,2.65rem)] font-medium leading-[1.1] tracking-[-0.03em] text-[#111111]'
-                    : 'font-display text-[clamp(1.65rem,3.8vw,2.9rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-[#0A0A0A]'
-                }
+                className="font-display text-[clamp(1.65rem,3.8vw,2.9rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-[#0A0A0A]"
                 style={{ textWrap: 'balance' }}
               >
                 Accept online payments from your tenants.
               </h2>
 
-              <p
-                className={
-                  isOption2
-                    ? 'text-[15px] leading-[1.6] text-[#5E5B6B] max-w-md'
-                    : 'text-[15px] sm:text-[15.5px] leading-[1.55] tracking-[-0.01em] text-[#666472] max-w-md'
-                }
-              >
+              <p className="text-[15px] sm:text-[15.5px] leading-[1.55] tracking-[-0.01em] text-[#666472] max-w-md">
                 Collect rent, association fees, and unit balances through trusted
                 Bahrain, GCC, and international card networks.
               </p>
