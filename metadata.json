@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix Remix Remix Manzil",
+  "description": "Manzil brings landlords, tenants, facility teams, and homeowner associations onto one portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
